@@ -15,7 +15,7 @@ Open [`site-config.js`](site-config.js) to update:
 | --- | --- |
 | `index.html` | Semantic markup, SEO/Open Graph meta tags, and JSON-LD `Person` schema |
 | `styles.css` | Dark/light theme design system, responsive layout, and print-to-PDF CV styles |
-| `script.js` | Theme toggle, terminal tabs, interactive architecture explorer, timeline accordion, live skill search/filter, copy-email toast, scroll reveal |
+| `script.js` | Theme toggle, role details, copy email, print, links from `site-config.js` |
 | `site-config.js` | Single-file config for LinkedIn, GitHub, email, and optional phone |
 | `CNAME` | Custom domain declaration (`saifur.tech`) for GitHub Pages |
 | `.nojekyll` | Tells GitHub Pages to serve static files verbatim without Jekyll |
