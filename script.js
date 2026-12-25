@@ -72,7 +72,7 @@
       } catch (_) {}
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", next === "dark" ? "#070b14" : "#f8fafc");
+        metaTheme.setAttribute("content", next === "dark" ? "#03060c" : "#f8fafc");
       }
     });
   }

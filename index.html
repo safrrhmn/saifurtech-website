@@ -14,7 +14,7 @@
     />
     <meta name="author" content="Saifur Rahman" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#080d17" />
+    <meta name="theme-color" content="#03060c" />
     <link rel="canonical" href="https://saifur.tech/" />
 
     <!-- Open Graph / Social Sharing -->
@@ -55,12 +55,9 @@
       (function () {
         try {
           var saved = localStorage.getItem("theme");
-          var prefersLight =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: light)").matches;
           document.documentElement.setAttribute(
             "data-theme",
-            saved || (prefersLight ? "light" : "dark")
+            saved === "light" ? "light" : "dark"
           );
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "dark");
