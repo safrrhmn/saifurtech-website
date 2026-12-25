@@ -2,21 +2,21 @@
    gutter, content on the right. Phones stack the two. */
 
 :root {
-  --bg: #15191f;
-  --text: #dde2e8;
-  --strong: #f3f5f7;
-  --muted: #9aa5b1;
-  --line: #2b323b;
-  --link: #9cc3e4;
-}
-
-html[data-theme="light"] {
   --bg: #ffffff;
   --text: #2c3640;
   --strong: #131a21;
   --muted: #5a6673;
   --line: #dfe4e9;
   --link: #1b5a88;
+}
+
+html[data-theme="dark"] {
+  --bg: #15191f;
+  --text: #dde2e8;
+  --strong: #f3f5f7;
+  --muted: #9aa5b1;
+  --line: #2b323b;
+  --link: #9cc3e4;
 }
 
 *,

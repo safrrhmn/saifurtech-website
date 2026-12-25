@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
     />
     <meta name="author" content="Saifur Rahman" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#15191f" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="https://saifur.tech/" />
 
     <!-- Open Graph / Social Sharing -->
@@ -61,10 +61,10 @@
           var saved = localStorage.getItem("theme");
           document.documentElement.setAttribute(
             "data-theme",
-            saved === "light" ? "light" : "dark"
+            saved === "dark" ? "dark" : "light"
           );
         } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.setAttribute("data-theme", "light");
         }
       })();
     </script>
