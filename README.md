@@ -7,7 +7,7 @@ Personal engineering profile and resume site for **Saifur Rahman** (`https://sai
 Open [`site-config.js`](site-config.js) to update:
 - `linkedinUrl` — your LinkedIn profile URL (hidden automatically while blank)
 - `githubUrl` — your GitHub profile URL (hidden automatically while blank)
-- `showPhone` — set to `true` only if you want your phone number shown publicly and on the printable CV
+- `showPhone` / `phone` — fill in both only if you want your number public; this file is readable by anyone, so keep `phone` blank otherwise
 
 ## Files
 
@@ -20,7 +20,7 @@ Open [`site-config.js`](site-config.js) to update:
 | `CNAME` | Custom domain declaration (`saifur.tech`) for GitHub Pages |
 | `.nojekyll` | Tells GitHub Pages to serve static files verbatim without Jekyll |
 | `assets/favicon.svg` | Vector monogram favicon (`SR`) |
-| `assets/og-image.svg` | Social preview card image |
+| `assets/og-image.png` | Social preview card image (1200×630), exported from `og-image.svg`; re-export after editing the SVG |
 | `robots.txt` / `sitemap.xml` | Search engine indexing metadata for `https://saifur.tech/` |
 | `DEPLOY.md` | Step-by-step GitHub Pages + custom domain DNS setup guide |
 
