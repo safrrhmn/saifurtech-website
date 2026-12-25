@@ -84,15 +84,27 @@
   const menuBtn = document.getElementById("mobile-menu-toggle");
   const drawer = document.getElementById("mobile-drawer");
   if (menuBtn && drawer) {
-    const closeMenu = () => {
-      drawer.hidden = true;
-      menuBtn.setAttribute("aria-expanded", "false");
+    const header = menuBtn.closest(".site-header");
+    const setMenu = (open) => {
+      drawer.hidden = !open;
+      header.classList.toggle("menu-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
-    menuBtn.addEventListener("click", () => {
-      const isOpen = !drawer.hidden;
-      drawer.hidden = isOpen;
-      menuBtn.setAttribute("aria-expanded", String(!isOpen));
+    const closeMenu = () => setMenu(false);
+    menuBtn.addEventListener("click", () => setMenu(drawer.hidden));
+    document.addEventListener("click", (e) => {
+      if (!drawer.hidden && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMenu();
+      }
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !drawer.hidden) {
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+    window.matchMedia("(min-width: 961px)").addEventListener("change", closeMenu);
     drawer.querySelectorAll("a, button").forEach((item) => {
       item.addEventListener("click", closeMenu);
     });
@@ -236,25 +248,64 @@
   const inspList = document.getElementById("insp-list");
   const archNodes = document.querySelectorAll(".arch-node");
 
+  const inspector = document.getElementById("arch-inspector");
+  const archLayout = document.querySelector(".arch-layout");
+  const stacked = window.matchMedia("(max-width: 1024px)");
+
+  function selectNode(node) {
+    archNodes.forEach((n) => {
+      n.classList.toggle("is-selected", n === node);
+      if (stacked.matches) n.setAttribute("aria-expanded", String(n === node));
+      else n.removeAttribute("aria-expanded");
+    });
+    const data = node && archData[node.getAttribute("data-node")];
+    if (!data) return;
+    if (inspTag) inspTag.textContent = data.tag;
+    if (inspTitle) inspTitle.textContent = data.title;
+    if (inspDesc) inspDesc.textContent = data.desc;
+    if (inspList) {
+      inspList.innerHTML = "";
+      data.items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        inspList.appendChild(li);
+      });
+    }
+  }
+
+  // One-column layouts: the panel opens under the tapped layer instead of
+  // updating somewhere below the fold.
+  function placeInspector() {
+    if (!inspector || !archLayout) return;
+    if (inspector.classList.contains("is-inline") === stacked.matches) return;
+    inspector.classList.toggle("is-inline", stacked.matches);
+    inspector.hidden = stacked.matches;
+    if (stacked.matches) {
+      selectNode(null);
+    } else {
+      archLayout.appendChild(inspector);
+      selectNode(archNodes[0]);
+    }
+  }
+
   archNodes.forEach((node) => {
     node.addEventListener("click", () => {
-      const key = node.getAttribute("data-node");
-      const data = archData[key];
-      if (!data) return;
-      archNodes.forEach((n) => n.classList.toggle("is-selected", n === node));
-      if (inspTag) inspTag.textContent = data.tag;
-      if (inspTitle) inspTitle.textContent = data.title;
-      if (inspDesc) inspDesc.textContent = data.desc;
-      if (inspList) {
-        inspList.innerHTML = "";
-        data.items.forEach((item) => {
-          const li = document.createElement("li");
-          li.textContent = item;
-          inspList.appendChild(li);
-        });
-      }
+      if (!stacked.matches || !inspector) return selectNode(node);
+      const top = node.getBoundingClientRect().top;
+      const closing = node.classList.contains("is-selected");
+      selectNode(closing ? null : node);
+      inspector.hidden = closing;
+      if (!closing) node.after(inspector);
+      // closing a panel above would otherwise yank the tapped layer off screen
+      window.scrollBy({
+        top: node.getBoundingClientRect().top - top,
+        behavior: "instant",
+      });
     });
   });
+
+  if (stacked.matches) placeInspector();
+  stacked.addEventListener("change", placeInspector);
 
   // -----------------------------------------------------------------------
   // 8. Experience Accordion + Expand/Collapse All
@@ -280,6 +331,17 @@
       syncToggleAllLabel();
     });
   });
+
+  // Five open roles is ~7 screens on a phone, so start with just the current one
+  if (window.matchMedia("(max-width: 780px)").matches) {
+    timelineItems.forEach((item, i) => {
+      item.classList.toggle("is-open", i === 0);
+      item
+        .querySelector(".timeline-header")
+        ?.setAttribute("aria-expanded", String(i === 0));
+    });
+    syncToggleAllLabel();
+  }
 
   if (toggleAllBtn) {
     toggleAllBtn.addEventListener("click", () => {
@@ -341,6 +403,11 @@
     pill.addEventListener("click", () => {
       activeCategory = pill.getAttribute("data-filter") || "all";
       filterPills.forEach((p) => p.classList.toggle("is-active", p === pill));
+      const strip = pill.parentElement;
+      strip.scrollTo({
+        left: pill.offsetLeft - strip.offsetLeft - (strip.clientWidth - pill.offsetWidth) / 2,
+        behavior: "smooth",
+      });
       applySkillFilters();
     });
   });
@@ -371,6 +438,7 @@
   }
 
   const navLinks = document.querySelectorAll("#primary-nav a");
+  const spyLinks = document.querySelectorAll("#primary-nav a, .mobile-nav a");
   const observedSections = Array.from(navLinks)
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
@@ -381,7 +449,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = "#" + entry.target.id;
-            navLinks.forEach((link) => {
+            spyLinks.forEach((link) => {
               link.classList.toggle(
                 "is-active",
                 link.getAttribute("href") === id
