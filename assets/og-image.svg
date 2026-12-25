@@ -38,8 +38,8 @@
 
     <text x="0" y="186" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="600" fill="url(#textGrad)">Technical Lead · Distributed Systems &amp; Cloud</text>
 
-    <text x="0" y="242" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Java · Spring Boot · Kubernetes · AWS · Kafka · IBM MQ</text>
-    <text x="0" y="276" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Leading 18 high-volume production services · M.S. CS (ML), Georgia Tech</text>
+    <text x="0" y="242" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Java · Spring Boot · Cloud (AWS) · Kubernetes · Docker · Test Automation</text>
+    <text x="0" y="276" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Leading large teams · 18 high-volume services · AI solutions</text>
 
     <g transform="translate(0, 326)">
       <rect x="0" y="0" width="188" height="62" rx="12" fill="#1e293b" fill-opacity="0.7" stroke="#334155"/>
