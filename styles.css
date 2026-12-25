@@ -127,8 +127,11 @@ button {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding-top: 0.75rem;
+}
+.site-header .logo {
+  margin-right: 2.25rem;
+  color: var(--strong);
 }
 .site-header nav {
   display: flex;
@@ -150,6 +153,7 @@ button {
   place-items: center;
   width: 44px;
   height: 44px;
+  margin-left: auto;
   margin-right: -12px;
   color: var(--muted);
 }
@@ -271,6 +275,17 @@ footer a {
 @media screen and (max-width: 719px) {
   .gutter {
     margin-bottom: 0.25rem;
+  }
+}
+
+/* Logo and theme switch on one line, section links under them */
+@media screen and (max-width: 519px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+  .site-header nav {
+    order: 1;
+    width: 100%;
   }
 }
 
