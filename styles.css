@@ -170,6 +170,7 @@ button {
   margin: 0.5rem 0 1.75rem;
   font-size: 1.125rem;
   color: var(--muted);
+  text-wrap: balance;
 }
 .lead {
   font-size: 1.25rem;
