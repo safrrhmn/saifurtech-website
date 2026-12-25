@@ -14,7 +14,7 @@
     />
     <meta name="author" content="Saifur Rahman" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#03060c" />
+    <meta name="theme-color" content="#15191f" />
     <link rel="canonical" href="https://saifur.tech/" />
 
     <!-- Open Graph / Social Sharing -->
@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -119,1098 +119,272 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Ambient background grid + glow -->
-    <div class="bg-canvas" aria-hidden="true">
-      <div class="bg-grid"></div>
-      <div class="bg-glow bg-glow-1"></div>
-      <div class="bg-glow bg-glow-2"></div>
-    </div>
-
-    <!-- Header -->
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <a href="#top" class="brand" aria-label="saifur.tech home">
-          <span class="brand-mark" aria-hidden="true">SR</span>
-          <span class="brand-text">saifur<span class="brand-dot">.tech</span></span>
-        </a>
-
-        <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="#pillars">Focus</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="header-actions">
-          <button
-            type="button"
-            class="icon-btn"
-            id="theme-toggle"
-            aria-label="Toggle color theme"
-            title="Toggle theme"
-          >
-            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-            </svg>
-            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-sm btn-ghost no-print print-trigger"
-            title="Print or save PDF resume"
-          >
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 9V2h12v7"></path>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span>Resume PDF</span>
-          </button>
-
-          <button
-            type="button"
-            class="icon-btn mobile-menu-btn"
-            id="mobile-menu-toggle"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16"></path>
-              <path class="menu-icon-close" d="M6 6l12 12M18 6L6 18"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Drawer -->
-      <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <nav class="mobile-nav" aria-label="Mobile navigation">
-          <a href="#pillars">Focus</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-          <button type="button" class="btn btn-secondary btn-full print-trigger">
-            Print / Save Resume PDF
-          </button>
-        </nav>
-      </div>
+    <header class="wrap site-header no-print" id="top">
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" id="theme-toggle" aria-label="Switch between dark and light">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
+        </svg>
+      </button>
     </header>
 
-    <main id="main">
-      <!-- Print-only Resume Header -->
-      <section class="print-only print-header" aria-hidden="true">
+    <main class="wrap" id="main">
+      <section class="intro no-print">
         <h1>Saifur Rahman</h1>
-        <p class="print-meta">
-          Woodbridge, Virginia &middot; safrrhmn@hotmail.com
-          <span id="print-phone-wrap" hidden> &middot; <span id="print-phone"></span></span>
+        <p class="role-line">Technical Lead in Woodbridge, Virginia</p>
+        <p class="lead">13+ years of hands-on experience in Java, Spring Boot, cloud platforms, Kubernetes, Docker, and test automation—leading large engineering teams and delivering AI solutions.</p>
+        <p>Currently directing 18 high-volume production services processing millions of daily transactions, and leading software development subcontracting and AI delivery through <a href="https://inferencetech.ai" target="_blank" rel="noopener noreferrer">Inference Tech Solutions LLC</a>.</p>
+        <div class="actions">
+            <a class="btn" href="mailto:safrrhmn@hotmail.com">Email me</a>
+            <a data-social="linkedinUrl" target="_blank" rel="noopener noreferrer" hidden>LinkedIn</a>
+            <a data-social="githubUrl" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+            <button type="button" class="link-btn print-trigger">Save resume as PDF</button>
+        </div>
+      </section>
+
+      <!-- Print-only resume header and summary -->
+      <section class="print-only" aria-hidden="true">
+        <p class="print-name">Saifur Rahman</p>
+        <p>
+          Woodbridge, Virginia &middot; safrrhmn@hotmail.com<span id="print-phone"></span>
           &middot; https://saifur.tech
         </p>
-        <p class="print-links" id="print-links"></p>
-      </section>
-
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <div class="eyebrow-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Technical Lead &middot; Woodbridge, Virginia</span>
-            </div>
-
-            <h1 class="hero-title">
-              Saifur <span class="gradient-text">Rahman</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              13+ years of hands-on experience in Java, Spring Boot, cloud
-              platforms, Kubernetes, Docker, and test automation—leading large
-              engineering teams and delivering AI solutions.
-            </p>
-
-            <p class="hero-bio">
-              Currently directing 18 high-volume production services processing
-              millions of daily transactions, and leading software development
-              subcontracting and AI delivery through
-              <a class="inline-link" href="https://inferencetech.ai" target="_blank" rel="noopener noreferrer">Inference Tech Solutions LLC</a>.
-            </p>
-
-            <div class="hero-cta no-print">
-              <a href="#experience" class="btn btn-primary">
-                <span>View Experience</span>
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6"></path>
-                </svg>
-              </a>
-              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-              <button
-                type="button"
-                class="btn btn-ghost copy-email-btn"
-                data-email="safrrhmn@hotmail.com"
-                title="Copy email address"
-              >
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span>Copy Email</span>
-              </button>
-            </div>
-
-            <div class="hero-links no-print" id="hero-social-links">
-              <a class="chip-link" href="mailto:safrrhmn@hotmail.com">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                <span>safrrhmn@hotmail.com</span>
-              </a>
-              <a class="chip-link" href="https://inferencetech.ai" target="_blank" rel="noopener noreferrer">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-                <span>inferencetech.ai</span>
-              </a>
-              <a class="chip-link" id="hero-linkedin" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-              <a class="chip-link" id="hero-github" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
-                </svg>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Interactive Engineering Profile Console -->
-          <div class="hero-card reveal no-print" aria-label="Interactive engineering summary">
-            <div class="terminal-window">
-              <div class="terminal-chrome">
-                <div class="terminal-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="terminal-tabs" role="tablist" aria-label="Profile views">
-                  <button
-                    type="button"
-                    class="terminal-tab is-active"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="tab-overview"
-                    id="btn-tab-overview"
-                  >
-                    profile.yml
-                  </button>
-                  <button
-                    type="button"
-                    class="terminal-tab"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="tab-scale"
-                    id="btn-tab-scale"
-                  >
-                    impact.log
-                  </button>
-                </div>
-              </div>
-
-              <div class="terminal-body">
-                <div id="tab-overview" role="tabpanel" aria-labelledby="btn-tab-overview" class="code-panel is-active">
-<pre><code><span class="tok-key">engineer</span>: <span class="tok-str">"Saifur Rahman"</span>
-<span class="tok-key">domain</span>: <span class="tok-str">"saifur.tech"</span>
-<span class="tok-key">role</span>: <span class="tok-str">"Technical Lead, Software Engineering"</span>
-<span class="tok-key">company</span>: <span class="tok-str">"Inference Tech Solutions LLC"</span>
-<span class="tok-key">company_url</span>: <span class="tok-str">"inferencetech.ai"</span>
-<span class="tok-key">experience</span>: <span class="tok-str">"13+ years (Oct 2013 – Present)"</span>
-
-<span class="tok-key">core_stack</span>:
-  - <span class="tok-val">Java &amp; Spring Boot</span> <span class="tok-cmt"># REST, SOAP, Batch, Security</span>
-  - <span class="tok-val">Cloud &amp; Containers</span> <span class="tok-cmt"># AWS, Kubernetes, Docker, Helm</span>
-  - <span class="tok-val">Event Messaging</span>    <span class="tok-cmt"># IBM MQ, ActiveMQ, Kafka</span>
-  - <span class="tok-val">Test Automation</span>    <span class="tok-cmt"># Selenium, JUnit, Rest Assured</span>
-
-<span class="tok-key">leadership</span>:
-  - <span class="tok-str">"Leading large engineering teams"</span>
-  - <span class="tok-str">"Delivering AI &amp; software solutions"</span>
-
-<span class="tok-key">status</span>: <span class="tok-ok">"OPEN_TO_CONNECT"</span></code></pre>
-                </div>
-
-                <div id="tab-scale" role="tabpanel" aria-labelledby="btn-tab-scale" class="code-panel" hidden>
-<pre><code><span class="tok-cmt"># Selected engineering outcomes</span>
-<span class="tok-ok">[PORTFOLIO]</span>  18 legacy apps → Spring Boot on K8s
-<span class="tok-ok">[VOLUME]</span>     Millions of daily messages &amp; API txns
-<span class="tok-ok">[DATABASE]</span>   Oracle → AWS RDS PostgreSQL migration
-<span class="tok-ok">[TUNING]</span>     DB, MQ &amp; thread pools right-sized
-<span class="tok-ok">[DELIVERY]</span>   Harness · Jenkins · Argo CD pipelines
-<span class="tok-ok">[TEST LAB]</span>   45+ VMs &amp; Selenium Grid (4,000+ tests)
-<span class="tok-ok">[OPS]</span>        Splunk · Kibana · Dynatrace · Grafana
-<span class="tok-ok">[SECURITY]</span>   Proactive vulnerability remediation</code></pre>
-                </div>
-              </div>
-            </div>
-
-            <!-- Key Metrics Strip -->
-            <div class="metrics-grid">
-              <div class="metric-tile">
-                <div class="metric-value">18</div>
-                <div class="metric-label">Spring Boot services led on K8s &amp; AWS</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-value">M+</div>
-                <div class="metric-label">Daily messages &amp; REST/SOAP transactions</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-value">13+ yrs</div>
-                <div class="metric-label">Backend, cloud &amp; quality engineering</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-value">4,000+</div>
-                <div class="metric-label">Parallel Selenium scenarios built</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Print Summary -->
-      <section class="print-only print-section" aria-hidden="true">
+        <p id="print-links"></p>
         <h2>Summary</h2>
-        <p>
-          Technical Lead for a team with 18 high-volume Java Spring Boot
-          applications that process millions of messages (IBM MQ, ActiveMQ,
-          Kafka), SOAP and RESTful service transactions a day. Combines hands-on development with technical
-          direction: performance and capacity tuning, production stability, change
-          request and deployment delivery, and test sign-off. Background in full
-          stack development (Java and Spring, JavaScript, Angular, React),
-          Kubernetes, AWS, and test automation.
-        </p>
+        <p>Technical Lead for a team with 18 high-volume Java Spring Boot applications that process millions of messages (IBM MQ, ActiveMQ, Kafka), SOAP and RESTful service transactions a day. Combines hands-on development with technical direction: performance and capacity tuning, production stability, change request and deployment delivery, and test sign-off. Background in full stack development (Java and Spring, JavaScript, Angular, React), Kubernetes, AWS, and test automation.</p>
       </section>
 
-      <!-- Core Pillars -->
-      <section class="section" id="pillars">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-kicker">01 &middot; Core Focus</span>
-            <h2>Hands-on leadership across the full delivery lifecycle</h2>
-            <p>
-              Combining technical direction with active engineering—from system
-              architecture and pool tuning through production release sign-off.
-            </p>
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <article class="row role">
+          <p class="gutter"><span>December 2026 –</span> <span>Present</span></p>
+          <div>
+            <h3>Technical Lead, Software Engineering</h3>
+            <p class="muted">Subcontractor, hybrid</p>
+            <p class="stack">Java, Spring Boot, Kubernetes, AWS, Kafka, IBM MQ, ActiveMQ, PostgreSQL, Oracle, MyBatis</p>
+            <button type="button" class="link-btn role-toggle" aria-expanded="true" aria-controls="role-1" aria-label="Hide details: Technical Lead, Software Engineering, Subcontractor" hidden>Hide details</button>
+            <ul id="role-1">
+              <li>Lead technical direction for 18 Java Spring Boot applications on Kubernetes and AWS processing millions of messages daily across IBM MQ, ActiveMQ, and Kafka, plus REST and SOAP service transactions, while staying hands-on in development.</li>
+              <li>Right-size database, messaging, and thread pools alongside Kubernetes and AWS resources to maintain steady throughput and latency under heavy load without idle capacity waste.</li>
+              <li>Design and build REST and SOAP services on Spring Boot for high-volume passenger data processing using Java, Spring, MyBatis, PostgreSQL, and Oracle.</li>
+              <li>Develop and tune message producers and consumers on IBM MQ, ActiveMQ, and Kafka for reliable, high-throughput processing.</li>
+              <li>Deliver customer change requests end to end—impact analysis, risk review, design, code, JUnit/Mockito/MockMvc tests, release sign-off, and production deployment.</li>
+              <li>Lead incident triage and root-cause analysis using Splunk, Kibana, Dynatrace, and Grafana; strengthen logging, monitoring, and infrastructure reliability.</li>
+              <li>Drive cross-team blocker resolution, pre-/post-deployment checks, vulnerability remediation, code reviews, and engineering mentorship.</li>
+            </ul>
           </div>
+        </article>
 
-          <div class="pillars-grid">
-            <article class="card pillar-card reveal">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
-                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
-                  <path d="M6 6.5h.01M6 17.5h.01M10 6.5h8M10 17.5h8"></path>
-                </svg>
-              </div>
-              <h3>High-Volume Backend &amp; Messaging</h3>
-              <p>
-                Designing REST and SOAP microservices in Java and Spring Boot,
-                paired with tuned producers and consumers across IBM MQ, ActiveMQ,
-                and Kafka for steady throughput at scale.
-              </p>
-            </article>
-
-            <article class="card pillar-card reveal">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                </svg>
-              </div>
-              <h3>Cloud &amp; Kubernetes Platforms</h3>
-              <p>
-                Migrating legacy workloads to containerized Spring Boot on AWS
-                EKS, managing Helm charts, HPA autoscaling, pod sizing, AWS RDS
-                PostgreSQL migrations, and cloud cost right-sizing.
-              </p>
-            </article>
-
-            <article class="card pillar-card reveal">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 12h4l3-9 4 18 3-9h4"></path>
-                </svg>
-              </div>
-              <h3>Production Reliability &amp; Delivery</h3>
-              <p>
-                Driving EOC incident triage, root-cause analysis, vulnerability
-                remediation, and pre-/post-deployment verification with Splunk,
-                Kibana, Dynatrace, Grafana, and Harness.
-              </p>
-            </article>
-
-            <article class="card pillar-card reveal">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 12 2 2 4-4"></path>
-                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"></path>
-                </svg>
-              </div>
-              <h3>Full Stack &amp; Quality Engineering</h3>
-              <p>
-                Building end-to-end features with React, Angular, and Node.js
-                backed by rigorous unit, integration, contract, and load testing
-                (JUnit, Mockito, MockMvc, Rest Assured, Selenium, JMeter).
-              </p>
-            </article>
+        <article class="row role">
+          <p class="gutter"><span>September 2020 –</span> <span>November 2026</span></p>
+          <div>
+            <h3>Full Stack Developer</h3>
+            <p class="muted">Leidos, hybrid</p>
+            <p class="stack">Spring Boot, Kubernetes, Helm, Docker, AWS RDS, PostgreSQL, Oracle, Harness, Dynatrace, Splunk</p>
+            <button type="button" class="link-btn role-toggle" aria-expanded="true" aria-controls="role-2" aria-label="Hide details: Full Stack Developer, Leidos" hidden>Hide details</button>
+            <ul id="role-2">
+              <li>Owned architecture, deployment plans, and migration runbooks to move 18 legacy applications to Spring Boot on Kubernetes through production cutover—including Docker containerization and AWS runtime readiness.</li>
+              <li>Migrated high-traffic systems from Oracle to PostgreSQL on AWS RDS with minimal downtime, decoupling the database layer for greater resiliency.</li>
+              <li>Tuned thread, DB connection, and MQ pools to sustain multi-million daily transactions while lowering latency and resource consumption.</li>
+              <li>Operated Kubernetes day to day: Helm charts, cluster config, NFS persistent volumes, CronJobs, pod sizing, and HPA autoscaling; monitored via Splunk, Kibana, Dynatrace, and Grafana; deployed with Harness.</li>
+              <li>Built REST and SOAP services on Spring (Boot, Batch, MVC, Data, Security, Web Services) supporting high-volume international inbound and outbound travel processing across all modes.</li>
+              <li>Led incident response on EOC calls (triage, root cause, fix), pre-/post-deployment checks, patching, upgrade monitoring, and early risk reviews for customer change requests.</li>
+              <li>Mentored engineers, ran code reviews, advised sibling teams on cloud migration, and demoed completed work directly to product owners and government counterparts.</li>
+            </ul>
           </div>
+        </article>
+
+        <article class="row role">
+          <p class="gutter"><span>September 2019 –</span> <span>August 2020</span></p>
+          <div>
+            <h3>Principal Software Engineer</h3>
+            <p class="muted">Northrop Grumman, Lorton, VA</p>
+            <p class="stack">Java, Spring, MyBatis, Oracle, IBM MQ, REST / SOAP, Integration Testing</p>
+            <button type="button" class="link-btn role-toggle" aria-expanded="true" aria-controls="role-3" aria-label="Hide details: Principal Software Engineer, Northrop Grumman" hidden>Hide details</button>
+            <ul id="role-3">
+              <li>Designed and developed RESTful and SOAP services on Spring (Core, Batch, MVC, Data, Security, Web Services) using Java, MyBatis, Oracle, and IBM MQ.</li>
+              <li>Assessed change and enhancement requests for risks and impacts across internal and external components prior to solution design.</li>
+              <li>Built a back-end integration testing framework and automated regression suites; monitored testing and release sign-off via reports, server logs, and requirements.</li>
+              <li>Demoed finished capabilities to government counterparts and product owners, supported deployment reviews, patching, upgrade monitoring, and production troubleshooting in an Agile-Scrum team.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row role">
+          <p class="gutter"><span>August 2015 –</span> <span>September 2019</span></p>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="muted">DrFirst, Rockville, MD</p>
+            <p class="stack">Spring MVC, Hibernate, JPA, Selenium Grid, Rest Assured, Cucumber, JMeter, Jenkins, Gradle</p>
+            <button type="button" class="link-btn role-toggle" aria-expanded="true" aria-controls="role-4" aria-label="Hide details: Software Engineer, DrFirst" hidden>Hide details</button>
+            <ul id="role-4">
+              <li>Led a team of five engineers, mentored junior developers, and planned and estimated the organization's overall automation strategy.</li>
+              <li>Developed REST APIs with Spring MVC and data access layers with Hibernate and Spring Data JPA on Oracle.</li>
+              <li>Built an internal test lab of 45+ virtual machines and maintained a Selenium Grid executing 4,000+ test scenarios in parallel via Gradle and JUnit.</li>
+              <li>Designed and deployed client-facing Spring Boot mock servers for integration, certification, and affiliate testing; participated in requirements gathering, UAT, and client demos.</li>
+              <li>Authored unit, integration, functional, performance, and load tests using Mockito, PowerMock, MockMvc, Cucumber/Gherkin, Rest Assured, Selenium, and JMeter.</li>
+              <li>Configured Maven builds and Jenkins CI/CD pipelines, delivered daily regression reports, troubleshot production issues via Linux logs and Kibana, and contributed to daily code reviews and estimates.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row role">
+          <p class="gutter"><span>October 2013 –</span> <span>August 2015</span></p>
+          <div>
+            <h3>Test Automation Script Developer</h3>
+            <p class="muted">Netchex, Mandeville, LA</p>
+            <p class="stack">Selenium WebDriver, Protractor-net, Angular, .NET, Postman, SmartBear LoadUI</p>
+            <button type="button" class="link-btn role-toggle" aria-expanded="true" aria-controls="role-5" aria-label="Hide details: Test Automation Script Developer, Netchex" hidden>Hide details</button>
+            <ul id="role-5">
+              <li>Built Selenium automated tests (WebDriver, Protractor-net) for a complex payroll platform powered by .NET and Angular.</li>
+              <li>Automated web service regression cases, validated APIs with Postman and Fiddler, and load-tested core modules with SmartBear LoadUI.</li>
+              <li>Researched and developed reporting frameworks to improve Selenium visibility, and maintained local application and database servers for manual and automated test execution.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="no-print" id="focus">
+        <h2>What I focus on</h2>
+
+        <div class="row">
+          <h3 class="gutter">High-Volume Backend &amp; Messaging</h3>
+          <p>Designing REST and SOAP microservices in Java and Spring Boot, paired with tuned producers and consumers across IBM MQ, ActiveMQ, and Kafka for steady throughput at scale.</p>
+        </div>
+
+        <div class="row">
+          <h3 class="gutter">Cloud &amp; Kubernetes Platforms</h3>
+          <p>Migrating legacy workloads to containerized Spring Boot on AWS EKS, managing Helm charts, HPA autoscaling, pod sizing, AWS RDS PostgreSQL migrations, and cloud cost right-sizing.</p>
+        </div>
+
+        <div class="row">
+          <h3 class="gutter">Production Reliability &amp; Delivery</h3>
+          <p>Driving EOC incident triage, root-cause analysis, vulnerability remediation, and pre-/post-deployment verification with Splunk, Kibana, Dynatrace, Grafana, and Harness.</p>
+        </div>
+
+        <div class="row">
+          <h3 class="gutter">Full Stack &amp; Quality Engineering</h3>
+          <p>Building end-to-end features with React, Angular, and Node.js backed by rigorous unit, integration, contract, and load testing (JUnit, Mockito, MockMvc, Rest Assured, Selenium, JMeter).</p>
         </div>
       </section>
 
-      <!-- Interactive Architecture Overview -->
-      <section class="section section-alt no-print" id="architecture">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-kicker">02 &middot; Platform Blueprint</span>
-            <h2>High-throughput system topology</h2>
-            <p>
-              Select any layer to explore the technologies and tuning practices
-              behind the production platforms I lead. <em>(Generalized reference
-              architecture based on public tech stack.)</em>
-            </p>
-          </div>
+      <section id="skills">
+        <h2>Skills</h2>
 
-          <div class="arch-layout reveal">
-            <div class="arch-canvas" role="group" aria-label="Interactive architecture diagram">
-              <div class="arch-row">
-                <button type="button" class="arch-node is-selected" data-node="ingress">
-                  <span class="arch-node-tag">INGRESS</span>
-                  <strong>REST &amp; SOAP Clients</strong>
-                  <span>High-volume APIs &amp; external feeds</span>
-                </button>
-              </div>
+        <div class="row">
+          <h3 class="gutter">Backend &amp; Full Stack</h3>
+          <p>Java, Spring Boot, Spring Core, Spring MVC, Spring Data JPA, Spring Batch, Spring Security, Spring Web Services, Hibernate, MyBatis, REST, SOAP, JavaScript, Node.js, React.js, Angular</p>
+        </div>
 
-              <div class="arch-connector" aria-hidden="true"><span></span></div>
+        <div class="row">
+          <h3 class="gutter">Cloud (AWS)</h3>
+          <p>EC2, EKS, RDS (PostgreSQL), S3, IAM, CloudWatch, Auto Scaling, Right-Sizing, Cost Optimization</p>
+        </div>
 
-              <div class="arch-row">
-                <button type="button" class="arch-node arch-node-primary" data-node="compute">
-                  <span class="arch-node-tag">COMPUTE &middot; AWS EKS</span>
-                  <strong>18 Spring Boot Services on Kubernetes</strong>
-                  <span>Helm &middot; Docker &middot; HPA Autoscaling &middot; CronJobs &middot; Thread &amp; Pool Sizing</span>
-                </button>
-              </div>
+        <div class="row">
+          <h3 class="gutter">Kubernetes &amp; Containers</h3>
+          <p>Kubernetes, Helm, Docker, kubectl, HPA Autoscaling, Pod Resource Sizing, ConfigMaps &amp; Secrets, CronJobs, NFS Persistent Volumes, Linux</p>
+        </div>
 
-              <div class="arch-connector arch-connector-split" aria-hidden="true"><span></span><span></span></div>
+        <div class="row">
+          <h3 class="gutter">Data &amp; Messaging</h3>
+          <p>PostgreSQL, Oracle, MongoDB, IBM MQ, ActiveMQ, Kafka</p>
+        </div>
 
-              <div class="arch-row arch-row-2">
-                <button type="button" class="arch-node" data-node="messaging">
-                  <span class="arch-node-tag">MESSAGING</span>
-                  <strong>Event &amp; Queue Backbone</strong>
-                  <span>IBM MQ &middot; ActiveMQ &middot; Apache Kafka</span>
-                </button>
-                <button type="button" class="arch-node" data-node="data">
-                  <span class="arch-node-tag">DATA</span>
-                  <strong>Persistent Storage</strong>
-                  <span>AWS RDS PostgreSQL &middot; Oracle &middot; MongoDB &middot; S3</span>
-                </button>
-              </div>
+        <div class="row">
+          <h3 class="gutter">CI/CD &amp; Source Control</h3>
+          <p>Harness, Jenkins, Argo CD, Maven, Gradle, Git, GitLab, Bitbucket, SVN</p>
+        </div>
 
-              <div class="arch-row arch-row-platform">
-                <button type="button" class="arch-node arch-node-bar" data-node="observability">
-                  <span class="arch-node-tag">OBSERVABILITY</span>
-                  <strong>Splunk &middot; Kibana &middot; Dynatrace &middot; Grafana &middot; CloudWatch</strong>
-                </button>
-                <button type="button" class="arch-node arch-node-bar" data-node="cicd">
-                  <span class="arch-node-tag">CI/CD &amp; QUALITY</span>
-                  <strong>Harness &middot; Jenkins &middot; Argo CD &middot; JUnit &middot; MockMvc &middot; JMeter</strong>
-                </button>
-              </div>
-            </div>
+        <div class="row">
+          <h3 class="gutter">Observability &amp; Monitoring</h3>
+          <p>Splunk, Kibana, Dynatrace, Grafana</p>
+        </div>
 
-            <aside class="arch-inspector card" id="arch-inspector" aria-live="polite">
-              <div class="inspector-badge" id="insp-tag">INGRESS</div>
-              <h3 id="insp-title">REST &amp; SOAP Clients</h3>
-              <p id="insp-desc">
-                Services handle high-concurrency inbound and outbound RESTful and
-                SOAP payloads with strict contract stability and change-impact
-                analysis across internal and external consumers.
-              </p>
-              <div class="inspector-list-title">Key responsibilities &amp; tools</div>
-              <ul class="inspector-list" id="insp-list">
-                <li>Spring Web Services, Spring MVC &amp; Spring Security</li>
-                <li>Impact analysis across internal &amp; external interfaces</li>
-                <li>Backward-compatible change request delivery</li>
-                <li>API regression verification via Rest Assured &amp; Postman</li>
-              </ul>
-            </aside>
-          </div>
+        <div class="row">
+          <h3 class="gutter">Testing &amp; Quality</h3>
+          <p>JUnit, Mockito, PowerMock, MockMvc, Cucumber / Gherkin, Rest Assured, JMeter, Selenium WebDriver, Postman, SmartBear LoadUI</p>
+        </div>
+
+        <div class="row">
+          <h3 class="gutter">Engineering Practices</h3>
+          <p>Agile / Scrum, Code Review, Incident Response, System Integration, Jira, Confluence</p>
         </div>
       </section>
 
-      <!-- Experience Timeline -->
-      <section class="section" id="experience">
-        <div class="container">
-          <div class="section-head section-head-row reveal">
-            <div>
-              <span class="section-kicker">03 &middot; Experience</span>
-              <h2>Career timeline</h2>
-              <p>
-                13+ years progressing from test automation to leading 18
-                production microservices in high-throughput environments.
-              </p>
-            </div>
-            <button
-              type="button"
-              class="btn btn-sm btn-ghost no-print"
-              id="toggle-all-roles"
-              aria-pressed="true"
-            >
-              Collapse all
-            </button>
+      <section id="education">
+        <h2>Education and certifications</h2>
+
+        <div class="row">
+          <p class="gutter"><span>Expected</span> <span>December 2027</span></p>
+          <div>
+            <h3>M.S. Computer Science (Machine Learning)</h3>
+            <p class="muted">Georgia Institute of Technology</p>
           </div>
+        </div>
 
-          <div class="timeline" id="timeline">
-            <!-- Role 1 -->
-            <article class="timeline-item reveal is-open">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-card card">
-                <button type="button" class="timeline-header" aria-expanded="true">
-                  <div class="timeline-meta-top">
-                    <span class="timeline-date">December 2026 – Present</span>
-                    <span class="badge badge-current">Current</span>
-                    <span class="timeline-loc">Hybrid</span>
-                  </div>
-                  <div class="timeline-title-row">
-                    <div>
-                      <h3>Technical Lead, Software Engineering</h3>
-                      <p class="timeline-org">
-                        Subcontractor
-                      </p>
-                    </div>
-                    <span class="chevron no-print" aria-hidden="true"></span>
-                  </div>
-                </button>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Lead technical direction for 18 Java Spring Boot applications
-                      on Kubernetes and AWS processing millions of messages daily
-                      across IBM MQ, ActiveMQ, and Kafka, plus REST and SOAP
-                      service transactions, while staying hands-on in development.
-                    </li>
-                    <li>
-                      Right-size database, messaging, and thread pools alongside
-                      Kubernetes and AWS resources to maintain steady throughput
-                      and latency under heavy load without idle capacity waste.
-                    </li>
-                    <li>
-                      Design and build REST and SOAP services on Spring Boot for
-                      high-volume passenger data processing using Java, Spring,
-                      MyBatis, PostgreSQL, and Oracle.
-                    </li>
-                    <li>
-                      Develop and tune message producers and consumers on IBM MQ,
-                      ActiveMQ, and Kafka for reliable, high-throughput processing.
-                    </li>
-                    <li>
-                      Deliver customer change requests end to end—impact analysis,
-                      risk review, design, code, JUnit/Mockito/MockMvc tests,
-                      release sign-off, and production deployment.
-                    </li>
-                    <li>
-                      Lead incident triage and root-cause analysis using Splunk,
-                      Kibana, Dynatrace, and Grafana; strengthen logging,
-                      monitoring, and infrastructure reliability.
-                    </li>
-                    <li>
-                      Drive cross-team blocker resolution, pre-/post-deployment
-                      checks, vulnerability remediation, code reviews, and
-                      engineering mentorship.
-                    </li>
-                  </ul>
-                  <div class="tag-row">
-                    <span>Java</span><span>Spring Boot</span><span>Kubernetes</span>
-                    <span>AWS</span><span>Kafka</span><span>IBM MQ</span>
-                    <span>ActiveMQ</span><span>PostgreSQL</span><span>Oracle</span>
-                    <span>MyBatis</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 2 -->
-            <article class="timeline-item reveal is-open">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-card card">
-                <button type="button" class="timeline-header" aria-expanded="true">
-                  <div class="timeline-meta-top">
-                    <span class="timeline-date">September 2020 – November 2026</span>
-                    <span class="timeline-loc">Hybrid</span>
-                  </div>
-                  <div class="timeline-title-row">
-                    <div>
-                      <h3>Full Stack Developer</h3>
-                      <p class="timeline-org">
-                        Leidos
-                      </p>
-                    </div>
-                    <span class="chevron no-print" aria-hidden="true"></span>
-                  </div>
-                </button>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Owned architecture, deployment plans, and migration runbooks
-                      to move 18 legacy applications to Spring Boot on Kubernetes
-                      through production cutover—including Docker containerization
-                      and AWS runtime readiness.
-                    </li>
-                    <li>
-                      Migrated high-traffic systems from Oracle to PostgreSQL on
-                      AWS RDS with minimal downtime, decoupling the database layer
-                      for greater resiliency.
-                    </li>
-                    <li>
-                      Tuned thread, DB connection, and MQ pools to sustain
-                      multi-million daily transactions while lowering latency and
-                      resource consumption.
-                    </li>
-                    <li>
-                      Operated Kubernetes day to day: Helm charts, cluster config,
-                      NFS persistent volumes, CronJobs, pod sizing, and HPA
-                      autoscaling; monitored via Splunk, Kibana, Dynatrace, and
-                      Grafana; deployed with Harness.
-                    </li>
-                    <li>
-                      Built REST and SOAP services on Spring (Boot, Batch, MVC,
-                      Data, Security, Web Services) supporting high-volume
-                      international inbound and outbound travel processing across
-                      all modes.
-                    </li>
-                    <li>
-                      Led incident response on EOC calls (triage, root cause, fix),
-                      pre-/post-deployment checks, patching, upgrade monitoring,
-                      and early risk reviews for customer change requests.
-                    </li>
-                    <li>
-                      Mentored engineers, ran code reviews, advised sibling teams
-                      on cloud migration, and demoed completed work directly to
-                      product owners and government counterparts.
-                    </li>
-                  </ul>
-                  <div class="tag-row">
-                    <span>Spring Boot</span><span>Kubernetes</span><span>Helm</span>
-                    <span>Docker</span><span>AWS RDS</span><span>PostgreSQL</span>
-                    <span>Oracle</span><span>Harness</span><span>Dynatrace</span>
-                    <span>Splunk</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 3 -->
-            <article class="timeline-item reveal is-open">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-card card">
-                <button type="button" class="timeline-header" aria-expanded="true">
-                  <div class="timeline-meta-top">
-                    <span class="timeline-date">September 2019 – August 2020</span>
-                    <span class="timeline-loc">Lorton, VA</span>
-                  </div>
-                  <div class="timeline-title-row">
-                    <div>
-                      <h3>Principal Software Engineer</h3>
-                      <p class="timeline-org">
-                        Northrop Grumman
-                      </p>
-                    </div>
-                    <span class="chevron no-print" aria-hidden="true"></span>
-                  </div>
-                </button>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Designed and developed RESTful and SOAP services on Spring
-                      (Core, Batch, MVC, Data, Security, Web Services) using Java,
-                      MyBatis, Oracle, and IBM MQ.
-                    </li>
-                    <li>
-                      Assessed change and enhancement requests for risks and
-                      impacts across internal and external components prior to
-                      solution design.
-                    </li>
-                    <li>
-                      Built a back-end integration testing framework and automated
-                      regression suites; monitored testing and release sign-off
-                      via reports, server logs, and requirements.
-                    </li>
-                    <li>
-                      Demoed finished capabilities to government counterparts and
-                      product owners, supported deployment reviews, patching,
-                      upgrade monitoring, and production troubleshooting in an
-                      Agile-Scrum team.
-                    </li>
-                  </ul>
-                  <div class="tag-row">
-                    <span>Java</span><span>Spring</span><span>MyBatis</span>
-                    <span>Oracle</span><span>IBM MQ</span><span>REST / SOAP</span>
-                    <span>Integration Testing</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 4 -->
-            <article class="timeline-item reveal is-open">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-card card">
-                <button type="button" class="timeline-header" aria-expanded="true">
-                  <div class="timeline-meta-top">
-                    <span class="timeline-date">August 2015 – September 2019</span>
-                    <span class="timeline-loc">Rockville, MD</span>
-                  </div>
-                  <div class="timeline-title-row">
-                    <div>
-                      <h3>Software Engineer</h3>
-                      <p class="timeline-org">DrFirst</p>
-                    </div>
-                    <span class="chevron no-print" aria-hidden="true"></span>
-                  </div>
-                </button>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Led a team of five engineers, mentored junior developers, and
-                      planned and estimated the organization's overall automation
-                      strategy.
-                    </li>
-                    <li>
-                      Developed REST APIs with Spring MVC and data access layers
-                      with Hibernate and Spring Data JPA on Oracle.
-                    </li>
-                    <li>
-                      Built an internal test lab of 45+ virtual machines and
-                      maintained a Selenium Grid executing 4,000+ test scenarios in
-                      parallel via Gradle and JUnit.
-                    </li>
-                    <li>
-                      Designed and deployed client-facing Spring Boot mock servers
-                      for integration, certification, and affiliate testing;
-                      participated in requirements gathering, UAT, and client
-                      demos.
-                    </li>
-                    <li>
-                      Authored unit, integration, functional, performance, and load
-                      tests using Mockito, PowerMock, MockMvc, Cucumber/Gherkin,
-                      Rest Assured, Selenium, and JMeter.
-                    </li>
-                    <li>
-                      Configured Maven builds and Jenkins CI/CD pipelines,
-                      delivered daily regression reports, troubleshot production
-                      issues via Linux logs and Kibana, and contributed to daily
-                      code reviews and estimates.
-                    </li>
-                  </ul>
-                  <div class="tag-row">
-                    <span>Spring MVC</span><span>Hibernate</span><span>JPA</span>
-                    <span>Selenium Grid</span><span>Rest Assured</span>
-                    <span>Cucumber</span><span>JMeter</span><span>Jenkins</span>
-                    <span>Gradle</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 5 -->
-            <article class="timeline-item reveal is-open">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-card card">
-                <button type="button" class="timeline-header" aria-expanded="true">
-                  <div class="timeline-meta-top">
-                    <span class="timeline-date">October 2013 – August 2015</span>
-                    <span class="timeline-loc">Mandeville, LA</span>
-                  </div>
-                  <div class="timeline-title-row">
-                    <div>
-                      <h3>Test Automation Script Developer</h3>
-                      <p class="timeline-org">Netchex</p>
-                    </div>
-                    <span class="chevron no-print" aria-hidden="true"></span>
-                  </div>
-                </button>
-                <div class="timeline-body">
-                  <ul>
-                    <li>
-                      Built Selenium automated tests (WebDriver, Protractor-net)
-                      for a complex payroll platform powered by .NET and Angular.
-                    </li>
-                    <li>
-                      Automated web service regression cases, validated APIs with
-                      Postman and Fiddler, and load-tested core modules with
-                      SmartBear LoadUI.
-                    </li>
-                    <li>
-                      Researched and developed reporting frameworks to improve
-                      Selenium visibility, and maintained local application and
-                      database servers for manual and automated test execution.
-                    </li>
-                  </ul>
-                  <div class="tag-row">
-                    <span>Selenium WebDriver</span><span>Protractor-net</span>
-                    <span>Angular</span><span>.NET</span><span>Postman</span>
-                    <span>SmartBear LoadUI</span>
-                  </div>
-                </div>
-              </div>
-            </article>
+        <div class="row">
+          <p class="gutter">Graduated 2018</p>
+          <div>
+            <h3>B.S. Computer Science</h3>
+            <p class="muted">Baker College</p>
           </div>
+        </div>
+
+        <div class="row">
+          <h3 class="gutter">Certifications</h3>
+          <ul class="certs">
+            <li>AWS Certified Developer – Associate<span class="muted">Amazon Web Services</span></li>
+            <li>AI Programming with Python<span class="muted">Machine Learning &amp; Python Foundations</span></li>
+            <li>Software Architecture and Design &amp; IEEE Standards Bundle<span class="muted">Architecture &amp; Engineering Standards</span></li>
+            <li>Software Quality (CSDP)<span class="muted">Certified Software Development Professional</span></li>
+            <li>Udacity Nanodegrees<span class="muted">React with Redux &amp; React Native (2020), Front End Development (2018)</span></li>
+          </ul>
         </div>
       </section>
 
-      <!-- Skills Matrix -->
-      <section class="section section-alt" id="skills">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-kicker">04 &middot; Technical Stack</span>
-            <h2>Skills &amp; technologies</h2>
-            <p>
-              Filter by domain or search to inspect specific tools and frameworks.
-            </p>
-          </div>
-
-          <div class="skills-toolbar no-print reveal">
-            <div class="filter-pills" role="tablist" aria-label="Skill categories">
-              <button type="button" class="pill is-active" data-filter="all">All</button>
-              <button type="button" class="pill" data-filter="backend">Backend &amp; Web</button>
-              <button type="button" class="pill" data-filter="cloud">Cloud &amp; K8s</button>
-              <button type="button" class="pill" data-filter="data">Data &amp; Messaging</button>
-              <button type="button" class="pill" data-filter="cicd">CI/CD &amp; VCS</button>
-              <button type="button" class="pill" data-filter="monitoring">Monitoring</button>
-              <button type="button" class="pill" data-filter="testing">Testing</button>
-              <button type="button" class="pill" data-filter="practices">Practices</button>
-            </div>
-
-            <label class="search-box" aria-label="Search skills">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-              </svg>
-              <input
-                type="search"
-                id="skill-search"
-                placeholder="Search (e.g. Kafka, Helm, RDS)..."
-                autocomplete="off"
-              />
-            </label>
-          </div>
-
-          <div class="skills-grid" id="skills-grid">
-            <article class="card skill-group reveal" data-category="backend">
-              <h3>Backend &amp; Full Stack</h3>
-              <div class="skill-chips">
-                <span>Java</span><span>Spring Boot</span><span>Spring Core</span>
-                <span>Spring MVC</span><span>Spring Data JPA</span>
-                <span>Spring Batch</span><span>Spring Security</span>
-                <span>Spring Web Services</span><span>Hibernate</span>
-                <span>MyBatis</span><span>REST</span><span>SOAP</span>
-                <span>JavaScript</span><span>Node.js</span><span>React.js</span>
-                <span>Angular</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="cloud">
-              <h3>Cloud (AWS)</h3>
-              <div class="skill-chips">
-                <span>EC2</span><span>EKS</span><span>RDS (PostgreSQL)</span>
-                <span>S3</span><span>IAM</span><span>CloudWatch</span>
-                <span>Auto Scaling</span><span>Right-Sizing</span>
-                <span>Cost Optimization</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="cloud">
-              <h3>Kubernetes &amp; Containers</h3>
-              <div class="skill-chips">
-                <span>Kubernetes</span><span>Helm</span><span>Docker</span>
-                <span>kubectl</span><span>HPA Autoscaling</span>
-                <span>Pod Resource Sizing</span><span>ConfigMaps &amp; Secrets</span>
-                <span>CronJobs</span><span>NFS Persistent Volumes</span>
-                <span>Linux</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="data">
-              <h3>Data &amp; Messaging</h3>
-              <div class="skill-chips">
-                <span>PostgreSQL</span><span>Oracle</span><span>MongoDB</span>
-                <span>IBM MQ</span><span>ActiveMQ</span><span>Kafka</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="cicd">
-              <h3>CI/CD &amp; Source Control</h3>
-              <div class="skill-chips">
-                <span>Harness</span><span>Jenkins</span><span>Argo CD</span>
-                <span>Maven</span><span>Gradle</span><span>Git</span>
-                <span>GitLab</span><span>Bitbucket</span><span>SVN</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="monitoring">
-              <h3>Observability &amp; Monitoring</h3>
-              <div class="skill-chips">
-                <span>Splunk</span><span>Kibana</span><span>Dynatrace</span>
-                <span>Grafana</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="testing">
-              <h3>Testing &amp; Quality</h3>
-              <div class="skill-chips">
-                <span>JUnit</span><span>Mockito</span><span>PowerMock</span>
-                <span>MockMvc</span><span>Cucumber / Gherkin</span>
-                <span>Rest Assured</span><span>JMeter</span>
-                <span>Selenium WebDriver</span><span>Postman</span>
-                <span>SmartBear LoadUI</span>
-              </div>
-            </article>
-
-            <article class="card skill-group reveal" data-category="practices">
-              <h3>Engineering Practices</h3>
-              <div class="skill-chips">
-                <span>Agile / Scrum</span><span>Code Review</span>
-                <span>Incident Response</span><span>System Integration</span>
-                <span>Jira</span><span>Confluence</span>
-              </div>
-            </article>
-          </div>
-          <p class="empty-state" id="skills-empty" hidden>
-            No matching skills found. Try clearing your search filter.
-          </p>
-        </div>
-      </section>
-
-      <!-- Education & Certifications -->
-      <section class="section" id="education">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-kicker">05 &middot; Credentials</span>
-            <h2>Education &amp; certifications</h2>
-            <p>
-              Continuous investment in distributed architecture, cloud platforms,
-              software quality, and machine learning.
-            </p>
-          </div>
-
-          <div class="edu-layout">
-            <div class="edu-col">
-              <h3 class="subhead">Education</h3>
-
-              <article class="card edu-card reveal">
-                <div class="edu-top">
-                  <span class="edu-degree-badge">M.S.</span>
-                  <span class="badge badge-current">In Progress</span>
-                </div>
-                <h4>Computer Science (Machine Learning)</h4>
-                <p class="edu-school">Georgia Institute of Technology</p>
-                <p class="edu-date">Expected December 2027</p>
-              </article>
-
-              <article class="card edu-card reveal">
-                <div class="edu-top">
-                  <span class="edu-degree-badge">B.S.</span>
-                  <span class="badge badge-neutral">2018</span>
-                </div>
-                <h4>Computer Science</h4>
-                <p class="edu-school">Baker College</p>
-                <p class="edu-date">Graduated 2018</p>
-              </article>
-            </div>
-
-            <div class="cert-col">
-              <h3 class="subhead">Certifications &amp; Nanodegrees</h3>
-              <div class="cert-grid">
-                <article class="card cert-card reveal">
-                  <span class="cert-icon" aria-hidden="true">☁</span>
-                  <div>
-                    <h4>AWS Certified Developer – Associate</h4>
-                    <p>Amazon Web Services</p>
-                  </div>
-                </article>
-
-                <article class="card cert-card reveal">
-                  <span class="cert-icon" aria-hidden="true">◈</span>
-                  <div>
-                    <h4>AI Programming with Python</h4>
-                    <p>Machine Learning &amp; Python Foundations</p>
-                  </div>
-                </article>
-
-                <article class="card cert-card reveal">
-                  <span class="cert-icon" aria-hidden="true">⬡</span>
-                  <div>
-                    <h4>Software Architecture and Design &amp; IEEE Standards Bundle</h4>
-                    <p>Architecture &amp; Engineering Standards</p>
-                  </div>
-                </article>
-
-                <article class="card cert-card reveal">
-                  <span class="cert-icon" aria-hidden="true">✓</span>
-                  <div>
-                    <h4>Software Quality (CSDP)</h4>
-                    <p>Certified Software Development Professional</p>
-                  </div>
-                </article>
-
-                <article class="card cert-card reveal cert-card-wide">
-                  <span class="cert-icon" aria-hidden="true">⌘</span>
-                  <div>
-                    <h4>Udacity Nanodegrees</h4>
-                    <p>
-                      React with Redux &amp; React Native (2020) &middot; Front End
-                      Development (2018)
-                    </p>
-                  </div>
-                </article>
-              </div>
+      <section class="no-print" id="company">
+        <h2>Inference Tech Solutions LLC</h2>
+        <div class="row">
+          <p class="gutter">Founder and owner</p>
+          <div>
+            <p>I own and operate Inference Tech Solutions LLC, providing subcontracting for software development solutions—bringing hands-on full stack, Java/Spring Boot, cloud, Kubernetes, and test automation expertise to delivery teams.</p>
+            <div class="actions">
+              <a href="https://inferencetech.ai" target="_blank" rel="noopener noreferrer">Visit inferencetech.ai</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Company Spotlight -->
-      <section class="section company-section no-print" id="company">
-        <div class="container">
-          <div class="company-card card reveal">
-            <div class="company-copy">
-              <div class="company-badge-row">
-                <span class="section-kicker company-kicker">Founder &amp; Owner</span>
-                <span class="badge badge-current">Subcontracting</span>
-              </div>
-              <h2>Inference Tech Solutions LLC</h2>
-              <p>
-                I own and operate Inference Tech Solutions LLC, providing
-                subcontracting for software development solutions—bringing
-                hands-on full stack, Java/Spring Boot, cloud, Kubernetes, and
-                test automation expertise to delivery teams.
-              </p>
-            </div>
-            <div class="company-action">
-              <a
-                href="https://inferencetech.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-lg"
-                id="company-cta"
-              >
-                <span>Visit inferencetech.ai</span>
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10"></path>
-                </svg>
-              </a>
-              <span class="company-domain">https://inferencetech.ai</span>
-            </div>
+      <section class="no-print" id="contact">
+        <h2>Contact</h2>
+        <div class="row">
+          <p class="gutter">Woodbridge, Virginia</p>
+          <div>
+          <p>Interested in distributed systems, Java/Spring Boot modernization, Kubernetes &amp; AWS architecture, or engineering leadership opportunities? Reach out anytime.</p>
+          <div class="actions">
+            <a href="mailto:safrrhmn@hotmail.com">safrrhmn@hotmail.com</a>
+            <button type="button" class="link-btn" id="copy-email" aria-live="polite">Copy email</button>
+            <a id="phone-link" hidden></a>
+            <a data-social="linkedinUrl" target="_blank" rel="noopener noreferrer" hidden>LinkedIn</a>
+            <a data-social="githubUrl" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
           </div>
-        </div>
-      </section>
-
-      <!-- Contact CTA -->
-      <section class="section section-alt no-print" id="contact">
-        <div class="container">
-          <div class="contact-card card reveal">
-            <div class="contact-copy">
-              <span class="section-kicker">06 &middot; Contact</span>
-              <h2>Let's connect</h2>
-              <p>
-                Interested in distributed systems, Java/Spring Boot modernization,
-                Kubernetes &amp; AWS architecture, or engineering leadership
-                opportunities? Reach out anytime.
-              </p>
-            </div>
-
-            <div class="contact-actions">
-              <a href="mailto:safrrhmn@hotmail.com" class="btn btn-primary btn-lg">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                <span>safrrhmn@hotmail.com</span>
-              </a>
-
-              <div class="contact-secondary-row">
-                <button
-                  type="button"
-                  class="btn btn-secondary copy-email-btn"
-                  data-email="safrrhmn@hotmail.com"
-                >
-                  Copy Email
-                </button>
-                <a
-                  href="https://inferencetech.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary"
-                >
-                  inferencetech.ai ↗
-                </a>
-                <a
-                  id="contact-linkedin"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary"
-                  hidden
-                >
-                  LinkedIn
-                </a>
-                <a
-                  id="contact-github"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary"
-                  hidden
-                >
-                  GitHub
-                </a>
-              </div>
-
-              <div class="contact-meta">
-                <span>Woodbridge, Virginia</span>
-                <span id="contact-phone-wrap" hidden>
-                  &middot; <a id="contact-phone-link" href="#"></a>
-                </span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer no-print">
-      <div class="container footer-inner">
-        <p>
-          &copy; <span id="year">2026</span> Saifur Rahman &middot;
-          <a href="https://saifur.tech">saifur.tech</a> &middot;
-          <a href="https://inferencetech.ai" target="_blank" rel="noopener noreferrer">Inference Tech Solutions LLC</a>
-        </p>
-        <div class="footer-links">
-          <span>Hosted on GitHub Pages</span>
-          <a href="#top">Back to top &uarr;</a>
-        </div>
-      </div>
+    <footer class="wrap no-print">
+      <span>&copy; <span id="year">2026</span> Saifur Rahman</span>
+      <a href="#top">Back to top</a>
     </footer>
-
-    <!-- Toast notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="site-config.js"></script>
     <script src="script.js"></script>
