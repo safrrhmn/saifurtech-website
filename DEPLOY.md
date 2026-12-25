@@ -1,33 +1,31 @@
-# Deploying `saifur.tech` on GitHub Pages
+# Deploying `saifur.tech` on GitHub Pages (Squarespace Domains)
 
-This project is pre-configured with `CNAME` (`saifur.tech`), `.nojekyll`, `robots.txt`, and `sitemap.xml` so it works out of the box with zero build step.
+This project is pre-configured with `CNAME` (`saifur.tech`), `.nojekyll`, `robots.txt`, and `sitemap.xml` so it deploys with zero build step.
+
+> **Private repository note:** Publishing GitHub Pages from a **private** repository requires a paid GitHub plan (**GitHub Pro, Team, or Enterprise**). On **GitHub Free**, the repo must be **public** (or you can push to a private repo and connect it to Cloudflare Pages / Netlify for free custom-domain hosting with HTTPS). Either way, the live site at `https://saifur.tech` is publicly accessible.
 
 ---
 
-## Step 1: Add your LinkedIn & GitHub links (optional, recommended)
+## Step 1: Add your LinkedIn & GitHub URLs *(optional)*
 
-Edit [`site-config.js`](site-config.js) and paste your exact URLs:
+Open [`site-config.js`](site-config.js) and fill in your URLs:
 
 ```js
 linkedinUrl: "https://www.linkedin.com/in/your-handle",
 githubUrl: "https://github.com/your-username",
 ```
 
-Commit that change before or after pushing.
-
 ---
 
 ## Step 2: Create a GitHub repository & push
 
-1. Create a **public** repository on GitHub:
-   - Recommended name: `your-username.github.io` (serves at your user root and works seamlessly with `saifur.tech`), **or**
-   - Any repo name such as `saifur-tech-site` (works identically once the custom domain is configured).
-2. From this folder, push the `main` branch:
+1. Go to https://github.com/new and create a new repository (e.g., `saifurtech-website`).
+2. Choose **Private** (on GitHub Pro/Team/Enterprise) or **Public** (on GitHub Free).
+3. Leave README, `.gitignore`, and license **unchecked**.
+4. Run from this folder (`/Users/safrrhmn/antigravity/saifurtech-website`):
 
 ```bash
-git add .
-git commit -m "Initial commit: saifur.tech profile website"
-git branch -M main
+cd /Users/safrrhmn/antigravity/saifurtech-website
 git remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
 git push -u origin main
 ```
@@ -41,50 +39,52 @@ git push -u origin main
    - **Source**: `Deploy from a branch`
    - **Branch**: `main` / `/ (root)`
    - Click **Save**.
-3. Under **Custom domain**, verify `saifur.tech` is populated (loaded automatically from `CNAME`). If blank, enter `saifur.tech` and click **Save**.
+3. Under **Custom domain**, confirm `saifur.tech` is populated (read automatically from `CNAME`). If blank, enter `saifur.tech` and click **Save**.
 
 ---
 
-## Step 4: Configure DNS records at your domain registrar
+## Step 4: Configure DNS in Squarespace Domains
 
-Add these records for **`saifur.tech`** (remove any conflicting parking `A`, `AAAA`, or `CNAME` records for `@` and `www`):
+1. Log in to **Squarespace** → go to **Domains** → click **`saifur.tech`**.
+2. Open **DNS** → **DNS Settings**.
+3. **Remove conflicting default records**:
+   - Delete the **Squarespace Defaults** / **Squarespace Parking** preset (click the trash/delete icon next to it) so old `A` records (e.g., `198.185.159.x` / `198.49.23.x`) and any default `www` `CNAME` (`ext-cust.squarespace.com`) don't conflict.
+   - *(Keep any email/MX, SPF, or DKIM records you already use.)*
+4. Under **Custom Records**, click **Add Record** and add each of the following:
 
-### Apex domain (`saifur.tech`) — IPv4 `A` records
-| Type | Host / Name | Value | TTL |
-| --- | --- | --- | --- |
-| `A` | `@` | `185.199.108.153` | Auto / 3600 |
-| `A` | `@` | `185.199.109.153` | Auto / 3600 |
-| `A` | `@` | `185.199.110.153` | Auto / 3600 |
-| `A` | `@` | `185.199.111.153` | Auto / 3600 |
+### Apex domain (`saifur.tech`) — IPv4 `A` records *(required)*
+| Host | Type | Data |
+| --- | --- | --- |
+| `@` | `A` | `185.199.108.153` |
+| `@` | `A` | `185.199.109.153` |
+| `@` | `A` | `185.199.110.153` |
+| `@` | `A` | `185.199.111.153` |
 
-### Apex domain (`saifur.tech`) — IPv6 `AAAA` records *(optional, recommended)*
-| Type | Host / Name | Value | TTL |
-| --- | --- | --- | --- |
-| `AAAA` | `@` | `2606:50c0:8000::153` | Auto / 3600 |
-| `AAAA` | `@` | `2606:50c0:8001::153` | Auto / 3600 |
-| `AAAA` | `@` | `2606:50c0:8002::153` | Auto / 3600 |
-| `AAAA` | `@` | `2606:50c0:8003::153` | Auto / 3600 |
+### `www` subdomain (`www.saifur.tech`) — `CNAME` record *(recommended)*
+| Host | Type | Data |
+| --- | --- | --- |
+| `www` | `CNAME` | `<YOUR-USERNAME>.github.io` |
 
-### `www` subdomain redirect — `CNAME` record
-| Type | Host / Name | Value | TTL |
-| --- | --- | --- | --- |
-| `CNAME` | `www` | `<YOUR-USERNAME>.github.io.` | Auto / 3600 |
-
-> **Tip:** If your registrar uses Cloudflare DNS, set the proxy status to **DNS only (grey cloud)** while GitHub issues the initial TLS certificate.
+### Apex domain IPv6 `AAAA` records *(optional)*
+| Host | Type | Data |
+| --- | --- | --- |
+| `@` | `AAAA` | `2606:50c0:8000::153` |
+| `@` | `AAAA` | `2606:50c0:8001::153` |
+| `@` | `AAAA` | `2606:50c0:8002::153` |
+| `@` | `AAAA` | `2606:50c0:8003::153` |
 
 ---
 
 ## Step 5: Verify DNS & enforce HTTPS
 
-Check propagation from your terminal:
+Check propagation (usually 5–30 minutes in Squarespace, occasionally longer):
 
 ```bash
 dig saifur.tech +noall +answer -t A
 dig www.saifur.tech +noall +answer -t CNAME
 ```
 
-Once DNS resolves to GitHub's IPs:
-1. Return to **Settings → Pages** on GitHub.
-2. Confirm the green checkmark says **"DNS check successful"**.
-3. Check **Enforce HTTPS** (certificate provisioning can take a few minutes to an hour).
-4. Visit `https://saifur.tech` and `https://www.saifur.tech` to verify both serve over HTTPS.
+Then return to GitHub → **Settings → Pages**:
+1. Wait for the green checkmark: **"DNS check successful"**.
+2. Check **Enforce HTTPS** (TLS certificate issuance can take a few minutes to an hour).
+3. Open `https://saifur.tech` and `https://www.saifur.tech` to confirm both work over HTTPS.
