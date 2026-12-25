@@ -11,11 +11,11 @@ window.SITE_CONFIG = {
   location: "Woodbridge, Virginia",
 
   // Add your full profile URLs here (leave blank to hide the link button)
-  linkedinUrl: "",
-  githubUrl: "",
+  linkedinUrl: "https://www.linkedin.com/in/saifurrahmanmitul",
+  githubUrl: "https://github.com/safrrhmn",
 
-  // Phone is hidden by default on public websites to reduce spam.
-  // Set showPhone: true to display it in the contact section & print CV.
+  // This file is public: anything in `phone` is readable by anyone, even with
+  // showPhone off. Leave it blank unless you want the number published.
   showPhone: false,
   phone: "",
 
