@@ -511,6 +511,17 @@ html[data-theme="light"] .icon-moon {
   margin-bottom: 1.85rem;
 }
 
+.inline-link {
+  color: var(--accent-text);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color var(--transition), border-color var(--transition);
+}
+.inline-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -1305,6 +1316,66 @@ html[data-theme="light"] .icon-moon {
   color: var(--text-muted);
 }
 
+/* Company Spotlight */
+.company-section {
+  padding-top: 0;
+  padding-bottom: 4.5rem;
+}
+
+.company-card {
+  padding: 2rem 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--surface-solid),
+    rgba(52, 211, 153, 0.055)
+  );
+  border-color: var(--border);
+}
+.company-card:hover {
+  border-color: var(--border-strong);
+}
+
+.company-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+}
+.company-kicker {
+  margin-bottom: 0;
+}
+
+.company-copy {
+  max-width: 600px;
+}
+.company-copy h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  margin-bottom: 0.5rem;
+}
+.company-copy p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.company-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.company-domain {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 /* Contact CTA */
 .contact-card {
   padding: 2.5rem;
@@ -1437,10 +1508,12 @@ html[data-theme="light"] .icon-moon {
   .edu-layout {
     grid-template-columns: 1fr;
   }
+  .company-card,
   .contact-card {
     flex-direction: column;
     align-items: flex-start;
   }
+  .company-action,
   .contact-actions {
     align-items: flex-start;
   }
@@ -1484,6 +1557,7 @@ html[data-theme="light"] .icon-moon {
     width: 100%;
     min-width: 0;
   }
+  .company-card,
   .contact-card {
     padding: 1.65rem;
   }

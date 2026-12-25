@@ -18,4 +18,8 @@ window.SITE_CONFIG = {
   // Set showPhone: true to display it in the contact section & print CV.
   showPhone: false,
   phone: "",
+
+  // Company / Subcontracting venture
+  companyName: "Inference Tech Solutions LLC",
+  companyUrl: "https://inferencetech.ai",
 };

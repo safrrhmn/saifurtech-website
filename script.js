@@ -46,8 +46,9 @@
   }
 
   const printLinksEl = document.getElementById("print-links");
-  if (printLinksEl && sameAs.length) {
-    printLinksEl.textContent = sameAs.join(" · ");
+  const printLinksList = [cfg.companyUrl, ...sameAs].filter(Boolean);
+  if (printLinksEl && printLinksList.length) {
+    printLinksEl.textContent = printLinksList.join(" · ");
   }
 
   const yearEl = document.getElementById("year");
