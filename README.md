@@ -19,7 +19,8 @@ Open [`site-config.js`](site-config.js) to update:
 | `site-config.js` | Single-file config for LinkedIn, GitHub, email, and optional phone |
 | `CNAME` | Custom domain declaration (`saifur.tech`) for GitHub Pages |
 | `.nojekyll` | Tells GitHub Pages to serve static files verbatim without Jekyll |
-| `assets/favicon.svg` | Vector monogram favicon (`SR`) |
+| `assets/logo.svg` | `SR` logo with the AI spark; also inlined in the header of `index.html` so it follows the theme |
+| `assets/favicon.svg` | Browser tab icon; `favicon-32.png` and `apple-touch-icon.png` (180×180, square corners) are exported from it |
 | `assets/og-image.png` | Social preview card image (1200×630), exported from `og-image.svg`; re-export after editing the SVG |
 | `robots.txt` / `sitemap.xml` | Search engine indexing metadata for `https://saifur.tech/` |
 | `DEPLOY.md` | Step-by-step GitHub Pages + custom domain DNS setup guide |

@@ -1,58 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Saifur Rahman - Technical Lead | saifur.tech">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0d1526"/>
-      <stop offset="100%" stop-color="#09131c"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="18%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="84%" cy="76%" r="50%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
-    </pattern>
-  </defs>
-
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-
-  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#0f172a" fill-opacity="0.55" stroke="#334155" stroke-opacity="0.6" stroke-width="1.5"/>
-
-  <g transform="translate(112, 132)">
-    <rect x="0" y="0" width="236" height="40" rx="20" fill="#0f293a" stroke="#22d3ee" stroke-opacity="0.45"/>
-    <circle cx="22" cy="20" r="5" fill="#34d399"/>
-    <text x="38" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#67e8f9">saifur.tech</text>
-
-    <text x="0" y="128" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="#f8fafc">Saifur Rahman</text>
-
-    <text x="0" y="186" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="600" fill="url(#textGrad)">Technical Lead · Distributed Systems &amp; Cloud</text>
-
-    <text x="0" y="242" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Java · Spring Boot · Cloud (AWS) · Kubernetes · Docker · Test Automation</text>
-    <text x="0" y="276" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#94a3b8">Leading large teams · 18 high-volume services · AI solutions</text>
-
-    <g transform="translate(0, 326)">
-      <rect x="0" y="0" width="188" height="62" rx="12" fill="#1e293b" fill-opacity="0.7" stroke="#334155"/>
-      <text x="20" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#f8fafc">18 Apps</text>
-      <text x="20" y="48" font-family="system-ui, sans-serif" font-size="13" fill="#94a3b8">Spring Boot on K8s</text>
-
-      <rect x="208" y="0" width="212" height="62" rx="12" fill="#1e293b" fill-opacity="0.7" stroke="#334155"/>
-      <text x="228" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#f8fafc">Millions/day</text>
-      <text x="228" y="48" font-family="system-ui, sans-serif" font-size="13" fill="#94a3b8">Messages &amp; APIs</text>
-
-      <rect x="440" y="0" width="180" height="62" rx="12" fill="#1e293b" fill-opacity="0.7" stroke="#334155"/>
-      <text x="460" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#f8fafc">13+ Years</text>
-      <text x="460" y="48" font-family="system-ui, sans-serif" font-size="13" fill="#94a3b8">Engineering &amp; QA</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Saifur Rahman, Technical Lead, Distributed Systems &amp; Cloud">
+  <!-- Needs IBM Plex Sans installed (or loaded) when exporting to PNG -->
+  <rect width="1200" height="630" fill="#fff"/>
+  <g transform="translate(96 66) scale(2.6)">
+    <path fill="none" stroke="#131a21" stroke-width="9.5" d="M29 14.75H13.6a8.6 8.6 0 0 0 0 17.25h6.4a8.6 8.6 0 0 1 0 17.25H3"/>
+    <path fill="#1b5a88" fill-rule="evenodd" d="M35.5 10H50a12.8 12.8 0 0 1 6.6 23.8L64 54H53.4l-6.6-18H45v18h-9.5zM49 13.5q1 8.3 9.3 9.3-8.3 1-9.3 9.3-1-8.3-9.3-9.3 8.3-1 9.3-9.3z"/>
   </g>
+  <text x="92" y="388" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="104" font-weight="600" letter-spacing="-2.5" fill="#131a21">Saifur Rahman</text>
+  <text x="96" y="458" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="40" fill="#5a6673">Technical Lead, Distributed Systems &amp; Cloud</text>
+  <text x="96" y="544" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="34" font-weight="500" fill="#1b5a88">saifur.tech</text>
 </svg>
