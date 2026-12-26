@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Saifur Rahman logo">
-  <rect width="64" height="64" rx="14" fill="#131a21"/>
+  <rect width="64" height="64" rx="14" fill="#15304b"/>
   <g transform="translate(5.8 5.8) scale(.82)">
     <path fill="none" stroke="#fff" stroke-width="9.5" d="M29 14.75H13.6a8.6 8.6 0 0 0 0 17.25h6.4a8.6 8.6 0 0 1 0 17.25H3"/>
-    <path fill="#8fc0e6" fill-rule="evenodd" d="M35.5 10H50a12.8 12.8 0 0 1 6.6 23.8L64 54H53.4l-6.6-18H45v18h-9.5zM49 13.5q1 8.3 9.3 9.3-8.3 1-9.3 9.3-1-8.3-9.3-9.3 8.3-1 9.3-9.3z"/>
+    <path fill="#9dbfff" fill-rule="evenodd" d="M35.5 10H50a12.8 12.8 0 0 1 6.6 23.8L64 54H53.4l-6.6-18H45v18h-9.5zM49 13.5q1 8.3 9.3 9.3-8.3 1-9.3 9.3-1-8.3-9.3-9.3 8.3-1 9.3-9.3z"/>
   </g>
 </svg>

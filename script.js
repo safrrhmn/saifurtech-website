@@ -34,7 +34,7 @@
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   function setTheme(t) {
     root.dataset.theme = t;
-    metaTheme.content = t === "light" ? "#ffffff" : "#15191f";
+    metaTheme.content = t === "light" ? "#ffffff" : "#0f2236";
   }
   setTheme(root.dataset.theme);
   $("theme-toggle").addEventListener("click", () => {

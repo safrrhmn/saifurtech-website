@@ -14,7 +14,7 @@ Open [`site-config.js`](site-config.js) to update:
 | File | Purpose |
 | --- | --- |
 | `index.html` | Semantic markup, SEO/Open Graph meta tags, and JSON-LD `Person` schema |
-| `styles.css` | Dark/light theme design system, responsive layout, and print-to-PDF CV styles |
+| `styles.css` | Light/dark theme (palette and fonts shared with inferencetech.ai), responsive layout, and print-to-PDF CV styles |
 | `script.js` | Theme toggle, role details, copy email, print, links from `site-config.js` |
 | `site-config.js` | Single-file config for LinkedIn, GitHub, email, and optional phone |
 | `CNAME` | Custom domain declaration (`saifur.tech`) for GitHub Pages |
